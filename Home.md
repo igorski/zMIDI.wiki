@@ -94,9 +94,9 @@ Its values are then stored inside a Uint8Array value inside the zMIDIEvents _sys
 
 ### MIDINotes
 
-A convenience class that can be used to convert a MIDI note number into a Value Object that makes more musical sense, i.e. by providing a _note name, note octave and frequency in Hertz_.
+A convenience class that can be used to convert a MIDI note number into a Value Object that makes more musical sense, i.e. by providing a _note name_, _note octave_ and _frequency_ (in Hertz).
 
-The solo *getPitchByNoteNumber*( MIDInoteNumber) converts a MIDI note number (i.e. the _value_ of a zMIDIEvent during NOTE_ON and NOTE_OFF event types) into an Object :
+The sole **getPitchByNoteNumber**( MIDInoteNumber)-method converts a MIDI note number (i.e. the _value_ of a zMIDIEvent during NOTE_ON and NOTE_OFF event types) into an Object :
 
     {
         note: string,
