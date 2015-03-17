@@ -22,39 +22,39 @@ The Objects are :
 
 This will basically connect your hardware MIDI devices to your JavaScript application. zMIDI is a "static" Object that holds internal listener maps and connection references. zMIDI exposes the following public methods :
 
-**isSupported**()
+     zMIDI.isSupported()
 
 queries whether the current environment your application is running in actually supports Web MIDI and returns a boolean value. When false, well... too bad. :(
 
-**isConnected**()
+    zMIDI.isConnected()
 
 whether zMIDI has currently established a connection with the MIDI interface. Returns a boolean value.
 
-**connect**( successCallback, errorCallback, optSysex )
+    zMIDI.connect( successCallback, errorCallback, optSysex )
 
 attempts to connect to the MIDI interface on the client machine. _successCallback_ is a Function that is be invoked when connection has been established successfully, while _errorCallback_ is a Function that is invoked when a connection couldn't be established. _optSysex_ is an optional boolean value that tells the connection that it should also receive Sysex messages, this defaults to false.
 
-**getInChannels**()
+    zMIDI.getInChannels()
 
 returns a _Array.< MIDIInput >_-list of all available input channels. Note if this is empty, it is likely that you must (re)attach a device and restart the browser (at the current state of the Web MIDI implementation).
 
-**getOutChannels**()
+    zMIDI.getOutChannels()
 
 returns a _Array.< MIDIOutput >_-list of all available output channels.
 
-**addMessageListener**( inputPortNumber, callback )
+    zMIDI.addMessageListener( inputPortNumber, callback )
 
 now we're talking! numerical value _inputPortNumber_ must match an index in the available *getInChannels*()-result. _callback_ is a Function that will receive a **zMIDIEvent** each time a MIDI message is broadcast to the channel with the given input port number.
 
-**removeMessageListener**( inputPortNumber )
+    zMIDI.removeMessageListener( inputPortNumber )
 
 removes a previously added listener from the MIDIInput at the given _inputPortNumber_.
 
-**sendMessage**( outputPortNumber, aMessage, aOptTimestamp )
+    zMIDI.sendMessage( outputPortNumber, aMessage, aOptTimestamp )
 
 numerical value _outputPortNumber_ must match an index in the available *getOutChannels*()-result. _aMessage_ is an Array / Uint8Array that holds three values : _event type_ (index 0), _note_ (index 1) and _velocity_ (index 2). _aOptTimestamp_ is an optional argument and indicates at what time the message should be broadcast, this defaults to the current timestamp of the performance for an immediate broadcast.
 
-**getCurrentTime**()
+    zMIDI.getCurrentTime()
 
 retrieves the current performance time from the client.
 
