@@ -2,13 +2,9 @@ Welcome to the zMIDI wiki!
 
 ## Getting started
 
-First up, the Web MIDI API is [still a draft!](http://www.w3.org/TR/webmidi/), as such it is
+While the Web MIDI API is [still a draft!](http://www.w3.org/TR/webmidi/), it hasn't really changed much since 2015 and slowly but surely more and more browsers have [added support](https://caniuse.com/?search=midi).
 
-* likely to change (though several revisions of the original spec have already been made)
-* very badly supported by any browser other than Google Chrome ;)
-* so experimental, you must deliberately activate it in chrome://flags
-
-However, it has reported to work on pretty much any environment that runs Google Chrome, i.e. Windows, OS X, Linux, Chrome OS, Android, etc.
+So far it has been observed to work on pretty much any environment that runs Google Chrome, i.e. Windows, macOS, Linux, Chrome OS, Android, etc.
 
 The prerequisite for using Web MIDI is actually not so much the browser, but the hardware! MIDI devices must be connected to the system prior to starting the browser in order to be detected and usable. Some USB MIDI devices won't play nice, but by routing their MIDI-Out via DIN cables into the MIDI-In of a soundcard should make them usable.
 
@@ -22,39 +18,64 @@ The Objects are :
 
 This will basically connect your hardware MIDI devices to your JavaScript application. zMIDI is a "static" Object that holds internal listener maps and connection references. zMIDI exposes the following public methods :
 
-     zMIDI.isSupported()
+```
+zMIDI.isSupported()
+```
 
 queries whether the current environment your application is running in actually supports Web MIDI and returns a boolean value. When false, well... too bad. :(
 
-    zMIDI.isConnected()
+```
+zMIDI.isConnected()
+```
 
 whether zMIDI has currently established a connection with the MIDI interface. Returns a boolean value.
 
-    zMIDI.connect( successCallback, errorCallback, optSysex )
+```
+zMIDI.connect( optSysex )
+     .then( midiInputList, midiOutputList )
+     .catch( error );
+```
+attempts to connect to the MIDI interface on the client machine. This method is a Promise and upon success will return a list of available MIDI input and output devices/ports. _optSysex_ is an optional boolean value that tells the connection that it should also receive Sysex messages, this defaults to false.
 
-attempts to connect to the MIDI interface on the client machine. _successCallback_ is a Function that is be invoked when connection has been established successfully, while _errorCallback_ is a Function that is invoked when a connection couldn't be established. _optSysex_ is an optional boolean value that tells the connection that it should also receive Sysex messages, this defaults to false.
-
-    zMIDI.getInChannels()
+```
+zMIDI.getInChannels()
+```
 
 returns a _Array.< MIDIInput >_-list of all available input channels. Note if this is empty, it is likely that you must (re)attach a device and restart the browser (at the current state of the Web MIDI implementation).
 
-    zMIDI.getOutChannels()
+```
+zMIDI.getOutChannels()
+```
 
 returns a _Array.< MIDIOutput >_-list of all available output channels.
 
-    zMIDI.addMessageListener( inputPortNumber, callback )
+```
+zMIDI.addMessageListener( inputPortNumber, callback )
+```
 
 now we're talking! numerical value _inputPortNumber_ must match an index in the available *getInChannels*()-result. _callback_ is a Function that will receive a **zMIDIEvent** each time a MIDI message is broadcast to the channel with the given input port number.
 
-    zMIDI.removeMessageListener( inputPortNumber )
+```
+zMIDI.removeMessageListener( inputPortNumber )
+```
 
 removes a previously added listener from the MIDIInput at the given _inputPortNumber_.
 
-    zMIDI.sendMessage( outputPortNumber, aMessage, aOptTimestamp )
+```
+addChangeListener( handler )
+```
+
+If you wish to handle the cases where a MIDI device is attached / removed during use of zMIDI, you can attach an event handler. Upon receiving a change in connection status the handler will receive the available MIDI input and output lists as its arguments.
+
+```
+zMIDI.sendMessage( outputPortNumber, aMessage, aOptTimestamp )
+```
 
 numerical value _outputPortNumber_ must match an index in the available *getOutChannels*()-result. _aMessage_ is an Array / Uint8Array that holds three values : _event type_ (index 0), _note_ (index 1) and _velocity_ (index 2). _aOptTimestamp_ is an optional argument and indicates at what time the message should be broadcast, this defaults to the current timestamp of the performance for an immediate broadcast.
 
-    zMIDI.getCurrentTime()
+```
+zMIDI.getCurrentTime()
+```
 
 retrieves the current performance time from the client.
 
@@ -98,10 +119,12 @@ A convenience class that can be used to convert a MIDI note number into a Value 
 
 The sole **getPitchByNoteNumber**( MIDInoteNumber)-method converts a MIDI note number (i.e. the _value_ of a zMIDIEvent during NOTE_ON and NOTE_OFF event types) into an Object :
 
-    {
-        note: string,
-        octave: number,
-        frequency: number
-    }
+```
+{
+    note: string,
+    octave: number,
+    frequency: number
+}
+```
 
 e.g. : MIDI number 69 would be a A4 (A-note at 4th octave) at 440.0 Hz
