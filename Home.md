@@ -62,7 +62,7 @@ zMIDI.removeMessageListener( inputPortNumber )
 removes a previously added listener from the MIDIInput at the given _inputPortNumber_.
 
 ```
-addChangeListener( handler )
+zMIDI.addChangeListener( handler )
 ```
 
 If you wish to handle the cases where a MIDI device is attached / removed during use of zMIDI, you can attach an event handler. Upon receiving a change in connection status the handler will receive the available MIDI input and output lists as its arguments.
