@@ -41,13 +41,13 @@ attempts to connect to the MIDI interface on the client machine. This method is 
 zMIDI.getInChannels()
 ```
 
-returns a _Array.< MIDIInput >_-list of all available input channels. Note if this is empty, it is likely that you must (re)attach a device and restart the browser (at the current state of the Web MIDI implementation).
+returns a _Array< MIDIInput >_-list of all available input channels. Note if this is empty, it is likely that you must (re)attach a device and restart the browser (at the current state of the Web MIDI implementation).
 
 ```
 zMIDI.getOutChannels()
 ```
 
-returns a _Array.< MIDIOutput >_-list of all available output channels.
+returns a _Array< MIDIOutput >_-list of all available output channels.
 
 ```
 zMIDI.addMessageListener( inputPortNumber, callback )
@@ -100,12 +100,21 @@ The zMIDIEvent _types_ are :
 And the _properties_ of a zMIDIEvent are:
 
 * *type* enumeration number mentioned above
-* *value* numerical data value (i.e. note number for NOTE_ON and NOTE_OFF types), or controller value (i.e. CONTROL_CHANGE type)
-* *velocity* numerical velocity for the event
+* *value* numerical data value
+* *number* controller|program number (for CONTROL_CHANGE and PROGRAM_CHANGE types)
+* *velocity* numerical velocity for the event (for NOTE_ON and NOTE_OFF types)
 * *channel* numerical identifier of the MIDI channel used (likely 0-16)
 * *port* numerical port identifier of the event source (MIDIInput port in zMIDI-Object)
 * *sysex* boolean indicating whether zMIDIEvent was a Sysex event
 * *sysexValue* Uint8Array containing the Sysex message (only populated when _sysex_ is true)
+
+Note that the meaning of _value_ differs depending on event types:
+
+* Note number for NOTE_ON, NOTE_OFF and AFTERTOUCH types
+* Controller number for CONTROL_CHANGE type
+* Program number for PROGRAM_CHANGE type
+* Pressure for CHANNEL_AFTERTOUCH type
+* Least significant byte for Pitch wheel
 
 ### SysexBuffer
 
